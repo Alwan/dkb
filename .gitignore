@@ -25,3 +25,6 @@ build.log
 /config/chroot
 /config/common
 /config/source
+
+chroot.packages.install
+chroot.packages.live
