@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-lb clean noauto "${@}"
+lb clean noauto
 rm -f config/binary config/bootstrap config/chroot config/common config/source
 rm -f build.log
 
@@ -24,7 +24,9 @@ lb config noauto \
 	--security true \
 	--cache true \
 	--apt-recommends false \
-	"${@}"
+    --firmware-binary false \
+    --firmware-chroot false
+
 
 echo -e "Building ISO..."
 lb build
