@@ -1,3 +1,4 @@
+/.idea/
 # Build directories and stage markers
 /.build/
 /binary/
@@ -28,3 +29,4 @@ build.log
 
 chroot.packages.install
 chroot.packages.live
+/binary.modified_timestamps
