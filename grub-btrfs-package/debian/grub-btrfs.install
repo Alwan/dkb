@@ -1,0 +1,3 @@
+41_snapshots-btrfs etc/grub.d/
+grub-btrfsd usr/bin
+grub-btrfsd.service usr/lib/systemd/system

@@ -1,0 +1,29 @@
+Source: grub-btrfs
+Section: admin
+Priority: optional
+Maintainer: alwan
+Build-Depends:
+ debhelper-compat (= 13),
+Standards-Version: 4.7.0
+Homepage: https://github.com/Antynea/grub-btrfs
+Vcs-Git: https://github.com/Antynea/grub-btrfs.git
+Vcs-Browser: https://github.com/Antynea/grub-btrfs
+
+Package: grub-btrfs
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ btrfs-progs,
+ grub-common,
+ inotify-tools,
+ ${misc:Depends},
+Recommends: timeshift
+Description: Grub menu configuration to list Btrfs snapshots and boot into them
+ grub-btrfs generates a GRUB configuration submenu that places Btrfs
+ snapshots into the GRUB boot menu and allows booting into them.
+ .
+ This package also ships grub-btrfsd, a daemon that watches Timeshift
+ snapshot directories (inotify) and regenerates the GRUB submenu each
+ time snapshots are created or deleted, as well as the accompanying
+ systemd service.
+Homepage: https://github.com/Antynea/grub-btrfs

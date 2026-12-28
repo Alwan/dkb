@@ -1,0 +1,19 @@
+#!/bin/sh
+
+set -e
+
+#DEBHELPER#
+
+case "$1" in
+    remove|purge)
+        if command -v grub-mkconfig >/dev/null 2>&1 \
+           && [ -e /boot/grub/grub.cfg ] \
+           && [ -e /boot/grub/grub-btrfs.cfg ]; then
+            echo "Regenerating GRUB menu without Btrfs snapshots ..."
+            grub-mkconfig -o /boot/grub/grub.cfg || true
+            rm -f /boot/grub/grub-btrfs.cfg
+        fi
+        ;;
+esac
+
+exit 0

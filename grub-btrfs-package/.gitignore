@@ -1,0 +1,22 @@
+/build/
+/grub-btrfs/
+
+# ---- Debian build artifacts ----
+*.deb
+*.buildinfo
+*.changes
+*.dsc
+*.udeb
+*.orig.tar.*
+*.debian.tar.*
+
+# ---- debhelper build intermediates (inside grub-btrfs/debian/) ----
+*.debhelper/
+debhelper-build-stamp
+debian/files
+debian/*.substvars
+debian/*.debhelper.log
+debian/tmp/
+
+# ---- Editor / IDE ----
+.idea/

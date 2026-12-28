@@ -1,0 +1,2 @@
+# The config file is sourced by 41_snapshots-btrfs/grub-btrfsd, not executed.
+grub-btrfs: script-not-executable [etc/default/grub-btrfs/config]
