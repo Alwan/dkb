@@ -19,6 +19,34 @@ if [ -e "$HOOK" ]; then
     mv -f "$HOOK" "$HOOK.calamares"
 fi
 
+# Switch the installed system to deb822 apt sources (Debian mirrors).
+# Runs after Calamares' sources-media-unmount/sources-final, so this is the
+# final word on apt sources. No apt update here: forky-backports 404s while
+# forky is testing and would abort the install under set -e.
+rm -f /etc/apt/sources.list
+
+cat > /etc/apt/sources.list.d/debian.sources << 'EOF'
+Types: deb
+URIs: http://deb.debian.org/debian/
+Suites: forky forky-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: http://security.debian.org/debian-security/
+Suites: forky-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+EOF
+
+cat > /etc/apt/sources.list.d/debian-backports.sources << 'EOF'
+Types: deb
+URIs: http://deb.debian.org/debian/
+Suites: forky-backports
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+EOF
+
 # Remove installer in a single apt transaction
 rm -f /usr/share/applications/calamares.desktop
 DEBIAN_FRONTEND=noninteractive apt-get purge --auto-remove -y calamares calamares-settings-debian || true
