@@ -1,0 +1,12 @@
+// Take a Timeshift BTRFS snapshot before package changes. The hook names the
+// snapshot after the invoking apt command and logs timeshift output to the
+// journal (tag timeshift-apt-hook) — silent, no desktop notifications.
+DPkg::Pre-Invoke {"/usr/local/sbin/timeshift-apt-hook || true";};
+
+// Refresh the grub-btrfs snapshot submenu after the transaction. grub-btrfsd
+// --timeshift-auto can't catch scripted snapshots on trixie: each timeshift run
+// gets its own /run/timeshift/<PID>/backup mount, so the daemon never sees them.
+// 41_snapshots-btrfs only rewrites grub-btrfs.cfg (no os-prober, no full regen).
+// Its stdout is the grub.cfg include stub meant for grub-mkconfig — drop it so
+// it doesn't print to the terminal after every transaction.
+DPkg::Post-Invoke {"[ ! -d /run/live/medium ] && [ -x /etc/grub.d/41_snapshots-btrfs ] && /etc/grub.d/41_snapshots-btrfs >/dev/null || true";};

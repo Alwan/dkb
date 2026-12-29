@@ -1,0 +1,58 @@
+#!/bin/sh
+# Pre-apt Timeshift snapshot hook, invoked from /etc/apt/apt.conf.d/80timeshift-snapshot.
+# Names the snapshot after the apt command that triggered it, so the Timeshift
+# list and the grub-btrfs boot menu show what each snapshot preceded instead of
+# a wall of identical "Before apt" entries.
+
+# Timeshift never deletes on-demand snapshots (its counts cover only the
+# scheduled boot/hourly/daily/weekly/monthly ones), and each snapshot pins
+# every package version it replaced. Keep the newest KEEP of ours.
+KEEP=5
+
+# Skip in the live ISO or before Timeshift has been configured so apt calls
+# in live sessions don't stall or spam the journal.
+[ -d /run/live/medium ] && exit 0
+[ -f /etc/timeshift/timeshift.json ] || exit 0
+
+# apt runs DPkg::Pre-Invoke through "sh -c", so the real apt command is usually
+# the grandparent process. Any of these lookups can fail (process already gone,
+# comm name truncated, etc.) — fall back to a generic comment rather than
+# skipping the snapshot.
+APT_CMD=""
+PARENT_NAME=$(ps -p "$PPID" -o comm= 2>/dev/null | tr -d ' ')
+case "$PARENT_NAME" in
+    sh|bash|dash)
+        GPID=$(ps -p "$PPID" -o ppid= 2>/dev/null | tr -d ' ')
+        [ -n "$GPID" ] && APT_CMD=$(ps -p "$GPID" -o args= 2>/dev/null)
+        ;;
+    *)
+        APT_CMD=$(ps -p "$PPID" -o args= 2>/dev/null)
+        ;;
+esac
+[ -z "$APT_CMD" ] && APT_CMD="apt operation"
+
+# Keep the comment short — it ends up in Timeshift's list and in grub-btrfs
+# menu entries, where a 50-package install line would be unreadable.
+APT_CMD=$(printf '%s' "$APT_CMD" | cut -c1-100)
+
+# Blank DISPLAY/WAYLAND/DBUS so timeshift never touches the graphical session
+# from an apt hook; send its output to the journal instead of apt's console.
+ts() {
+    DISPLAY='' WAYLAND_DISPLAY='' DBUS_SESSION_BUS_ADDRESS='' /usr/bin/timeshift --btrfs --scripted "$@"
+}
+
+ts --create --comments "pre: $APT_CMD" 2>&1 | logger -t timeshift-apt-hook
+
+# --list prints oldest first, one row per snapshot:
+#   0    >  2026-11-13_12-00-01  O      pre: apt install vlc
+# Only on-demand (O) snapshots whose comment this hook wrote are pruned;
+# scheduled and hand-made snapshots are left alone.
+ts --list 2>/dev/null \
+    | sed -n -E 's/^[0-9]+ +> +([0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}) +O +pre: .*/\1/p' \
+    | head -n "-$KEEP" \
+    | while read -r name; do
+        ts --delete --snapshot "$name" 2>&1 | logger -t timeshift-apt-hook
+    done
+
+# A failed snapshot must never abort the apt transaction.
+exit 0
