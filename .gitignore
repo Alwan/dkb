@@ -30,3 +30,6 @@ build.log
 chroot.packages.install
 chroot.packages.live
 /binary.modified_timestamps
+
+# Local packages copied in by build.sh
+/config/packages.chroot/*.deb

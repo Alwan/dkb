@@ -28,6 +28,13 @@ lb config \
     --firmware-chroot false
 
 
+echo -e "Including local grub-btrfs package..."
+if ! ls grub-btrfs-package/build/grub-btrfs_*_all.deb >/dev/null 2>&1; then
+	(cd grub-btrfs-package && ./build.sh)
+fi
+rm -f config/packages.chroot/grub-btrfs_*.deb
+cp "$(ls -t grub-btrfs-package/build/grub-btrfs_*_all.deb | head -n1)" config/packages.chroot/
+
 echo -e "Building ISO..."
 
 lb build
