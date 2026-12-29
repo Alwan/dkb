@@ -197,7 +197,7 @@ libnotify-bin
 systemd-timesyncd
 
 # KDE Plasma desktop (Debian packages only; recommends are disabled, so the
-# Plasma stack, KDE apps and Breeze/SDDM themes are listed explicitly)
+# Plasma stack, KDE apps and Breeze themes are listed explicitly)
 bluedevil
 breeze-cursor-theme
 breeze-gtk-theme
@@ -207,7 +207,7 @@ kamera
 kde-config-flatpak
 kde-config-gtk-style
 kde-config-screenlocker
-kde-config-sddm
+
 kde-config-updates
 kde-inotify-survey
 kde-spectacle
@@ -238,7 +238,7 @@ plasma-desktop
 
 plasma-discover
 plasma-discover-backend-flatpak
-
+plasma-login-manager
 plasma-disks
 plasma-firewall
 plasma-nm
@@ -249,10 +249,6 @@ plasma-workspace
 plasma-integration
 powerdevil
 qt6-image-formats-plugins
-
-
-sddm
-sddm-theme-breeze
 sonnet6-plugins
 systemsettings
 
