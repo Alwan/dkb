@@ -3,10 +3,13 @@
 
 This is minimal Debian 14 forky (Testing) with latest KDE desktop + BTRFS snapshots for rollback self fixing.  
 - Minimal size less than 2gb.
-- Debain + latest KDE desktop and kernel available in (Testing).
+- Debain + latest packages from forky.
+- KDE desktop 6.7.x
+- Plasma login manager instead of SDDM.
 - 64-bit (Intel+AMD) CPU.
-- Legacy firmwares and non-desktop related drivers are removed. 
-- BTRFS snapshots + Timeshift for rollback.
+- Removal of Legacy firmwares and non-desktop related drivers. 
+- BTRFS with subvolumes: @ mounted at / , @home at /home , @var_log at /var/log , @var_cache at /var/cache , @var_tmp at /var/tmp , @flatpak at /var/lib/flatpak.  
+- Timeshift setup.
 - GRUB BTRFS for rollback in the boot menu.
 - ZRAM no swap partition.
 - Flatpak and Flathub ready.
@@ -14,6 +17,9 @@ This is minimal Debian 14 forky (Testing) with latest KDE desktop + BTRFS snapsh
 ## Download
 
 Get the latest live ISO from the [Releases page](https://github.com/Alwan/dkb/releases/latest).
+
+> **This is a custom, unofficial Debian live build —It is provided as-is. Use at your own risk.**
+
 
 ## build requirements 
 
@@ -27,6 +33,3 @@ to build the is do `sudo bash build.sh`
   Calamares BTRFS layout) and zram swap setup adapted from
   [justaguy butterbian](https://butterbian.org/).
 
----
-
-> **This is a custom, unofficial Debian live build —It is provided as-is. Use at your own risk.**
