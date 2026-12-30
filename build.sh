@@ -20,12 +20,12 @@ lb config \
 	--mirror-chroot "$MIRROR" \
 	--mirror-binary "$MIRROR" \
 	--updates true \
-    --backports true \
+  --backports false \
 	--security true \
 	--cache true \
 	--apt-recommends false \
-    --firmware-binary false \
-    --firmware-chroot false
+  --firmware-binary false \
+  --firmware-chroot false
 
 
 echo -e "Including local grub-btrfs package..."

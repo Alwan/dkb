@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+# Configure UFW defaults
+ufw --force reset
+ufw default deny incoming
+ufw default allow outgoing
+
+# KDE connect
+ufw allow 1714:1764/udp
+ufw allow 1714:1764/tcp
+
+
+# Enable UFW
+ufw --force enable
+
