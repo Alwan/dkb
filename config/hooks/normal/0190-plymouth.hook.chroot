@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+
+# Set the Breeze text Plymouth theme and rebuild the initramfs
+plymouth-set-default-theme -R breeze-text

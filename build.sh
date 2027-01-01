@@ -14,6 +14,7 @@ lb config \
 	--distribution forky \
 	--architectures amd64 \
 	--binary-images iso-hybrid \
+	--bootappend-live "boot=live components splash" \
 	--archive-areas "main contrib non-free non-free-firmware" \
 	--debian-installer none \
 	--mirror-bootstrap "$MIRROR" \

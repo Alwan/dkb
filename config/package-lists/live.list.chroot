@@ -69,6 +69,7 @@ wireless-tools
 
 upower
 plymouth
+plymouth-theme-breeze
 
 power-profiles-daemon
 powermgmt-base
@@ -143,6 +144,7 @@ shim-signed
 mokutil
 os-prober
 grub-pc-bin
+grub-theme-breeze
 
 timeshift
 
